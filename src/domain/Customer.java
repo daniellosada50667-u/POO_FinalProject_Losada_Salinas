@@ -72,6 +72,19 @@ public class Customer extends Person {
     }
 
     /**
+     * Removes loyalty points when a ticket purchase is cancelled.
+     *
+     * @param pointsToRemove Positive number of points to remove
+     * @throws IllegalArgumentException if pointsToRemove is not positive or exceeds the balance
+     */
+    void removePoints(int pointsToRemove) {
+        if (pointsToRemove <= 0 || pointsToRemove > points) {
+            throw new IllegalArgumentException("Points to remove must be positive and within the current balance.");
+        }
+        this.points -= pointsToRemove;
+    }
+
+    /**
      * Validates basic email format requirements.
      *
      * @param email Email string to check
