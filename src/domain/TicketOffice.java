@@ -61,6 +61,9 @@ public class TicketOffice implements Serializable {
         if (nextTicketId <= 0) {
             throw new IllegalStateException("No more ticket IDs are available.");
         }
+        if (event.isSoldOut()) {
+            throw new IllegalStateException("The venue has reached its maximum ticket capacity.");
+        }
 
         event.reserveTicket();
         Ticket ticket = new Ticket(nextTicketId, event, customer);

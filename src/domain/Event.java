@@ -98,8 +98,8 @@ public class Event implements Serializable {
         if (!venue.isActive()) {
             throw new IllegalStateException("Cannot sell tickets for an event at an inactive venue.");
         }
-        if (isSoldOut()) {
-            throw new IllegalStateException("No tickets are available for this event.");
+        if (soldTickets >= venue.getMaxCapacity()) {
+            throw new IllegalStateException("The venue has reached its maximum ticket capacity.");
         }
         soldTickets++;
     }
