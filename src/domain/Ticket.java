@@ -65,6 +65,18 @@ public class Ticket implements Serializable {
         }
         cancelled = true;
     }
+    private double calculateDiscountedPrice(double basePrice, Customer customer) {
+    CustomerClassifier.Category category = CustomerClassifier.classify(customer);
+    switch (category) {
+        case VIP:
+            return basePrice * 0.80; // 20% discount
+        case FREQUENT:
+            return basePrice * 0.90; // 10% discount
+        case REGULAR:
+        default:
+            return basePrice;
+    }
+}
 
     @Override
     public String toString() {
