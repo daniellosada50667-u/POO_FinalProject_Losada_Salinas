@@ -39,6 +39,9 @@ public class Event implements Serializable {
         if (venue == null) {
             throw new IllegalArgumentException("Event venue cannot be null.");
         }
+        if (!venue.isActive()) {
+            throw new IllegalArgumentException("Cannot schedule an event in an inactive venue.");
+}
         if (ticketPrice < 0 || Double.isNaN(ticketPrice) || Double.isInfinite(ticketPrice)) {
             throw new IllegalArgumentException("Ticket price must be a non-negative finite amount.");
         }
