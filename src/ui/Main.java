@@ -75,6 +75,7 @@ public class Main {
             storage.saveData(office);
             TicketOffice restoredOffice = storage.loadData();
 
+
             printCheck("Persistencia", restoredOffice.findEvent(event.getId()) != null);
             printCheck("Ticket restaurado",
                     restoredOffice.findTicket(cancelledTicket.getId()) != null);
@@ -83,6 +84,7 @@ public class Main {
             System.out.println("Error: " + exception.getMessage());
         }
 
+        
 
         try {
             new CsvExporter().exportCustomersReport(
