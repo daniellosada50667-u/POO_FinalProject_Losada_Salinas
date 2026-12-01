@@ -30,7 +30,7 @@ public class Main {
         office.registerEvent(event);
 
         List<Customer> customers = new ArrayList<Customer>();
-        customers.add(new Customer(100, "Ana Lopez", "ana.lopez@example.com"));
+        customers.add(new Customer(100, "Pedro Martinez", "pedro.martinez@example.com"));
         customers.add(new Customer(101, "Carlos Perez", "carlos.perez@example.com"));
         customers.add(new Customer(102, "Maria Gomez", "maria.gomez@example.com"));
         customers.add(new Customer(103, "Luis Fernandez", "luis.fernandez@example.com"));

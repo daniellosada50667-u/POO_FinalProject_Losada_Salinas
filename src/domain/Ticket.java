@@ -30,7 +30,7 @@ public class Ticket implements Serializable {
         this.id = id;
         this.event = event;
         this.customer = customer;
-        this.price = event.getTicketPrice();
+        this.price = calculateDiscountedPrice(event.getTicketPrice(), customer);
         this.purchaseDate = LocalDateTime.now();
         this.cancelled = false;
     }
